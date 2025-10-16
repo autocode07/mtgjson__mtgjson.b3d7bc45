@@ -1,0 +1,18 @@
+sudo: true
+dist: xenial
+
+language: python
+python: "3.7"
+cache: pip
+
+before_install:
+  - pip install -U pip setuptools wheel
+
+install:
+  - pip install -r requirements.txt -r requirements_test.txt
+
+script:
+  - PYTHONPATH=. pytest
+  - black --check --diff .
+  - pylint mtgjson4 tests
+  - npx eclint check $(git ls-files)
